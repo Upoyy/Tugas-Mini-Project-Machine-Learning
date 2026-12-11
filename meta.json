@@ -1,0 +1,128 @@
+{
+  "best_model": "SVR",
+  "features_num": [
+    "Rating",
+    "Time_Minutes",
+    "Time_Missing",
+    "Lat",
+    "Long",
+    "Jumlah_Ulasan",
+    "Rata_Rating_Pengguna",
+    "Panjang_Deskripsi"
+  ],
+  "features_cat": [
+    "Category",
+    "City"
+  ],
+  "categories": [
+    "Bahari",
+    "Budaya",
+    "Cagar Alam",
+    "Pusat Perbelanjaan",
+    "Taman Hiburan",
+    "Tempat Ibadah"
+  ],
+  "cities": [
+    "Bandung",
+    "Jakarta",
+    "Semarang",
+    "Surabaya",
+    "Yogyakarta"
+  ],
+  "defaults": {
+    "Rating": 4.5,
+    "Time_Minutes": 60.0,
+    "Time_Missing": 1.0,
+    "Lat": -7.0967079,
+    "Long": 110.3421119,
+    "Jumlah_Ulasan": 22.0,
+    "Rata_Rating_Pengguna": 3.066666666666667,
+    "Panjang_Deskripsi": 597.0
+  },
+  "ranges": {
+    "Lat": [
+      -8.1978943,
+      1.07888
+    ],
+    "Long": [
+      103.931398,
+      112.8216622
+    ]
+  },
+  "n_train": 349,
+  "n_test": 88,
+  "results": [
+    {
+      "Model": "Baseline (median)",
+      "MAE": 20517.045454545456,
+      "MSE": 3626644886.3636365,
+      "RMSE": 60221.63138244958,
+      "R2": -0.08552293052336268,
+      "RMSE_log": 4.899223911349959,
+      "R2_log": -0.1866999912066396,
+      "CV_RMSE_log": NaN
+    },
+    {
+      "Model": "KNN",
+      "MAE": 20810.865924614285,
+      "MSE": 3660482819.0474095,
+      "RMSE": 60501.92409376259,
+      "R2": -0.09565125932331098,
+      "RMSE_log": 4.083591308287125,
+      "R2_log": 0.17553750670069124,
+      "CV_RMSE_log": 4.2206149118375125
+    },
+    {
+      "Model": "SVR",
+      "MAE": 19499.384454052823,
+      "MSE": 3406854980.9017305,
+      "RMSE": 58368.2703264516,
+      "R2": -0.019735683700945694,
+      "RMSE_log": 3.9913053233220963,
+      "R2_log": 0.2123808544443957,
+      "CV_RMSE_log": 4.152675396985482
+    },
+    {
+      "Model": "Decision Tree",
+      "MAE": 29167.386077713407,
+      "MSE": 5274952964.143547,
+      "RMSE": 72628.87142275822,
+      "R2": -0.5788924969026754,
+      "RMSE_log": 4.462976852819188,
+      "R2_log": 0.01522813881339713,
+      "CV_RMSE_log": 4.356468788999098
+    }
+  ],
+  "tuning": {
+    "KNN": {
+      "best_params": {
+        "n_neighbors": 21,
+        "p": 1,
+        "weights": "distance"
+      },
+      "cv_rmse_log": 4.2206149118375125,
+      "n_kombinasi": 28
+    },
+    "SVR": {
+      "best_params": {
+        "C": 10,
+        "epsilon": 0.5,
+        "gamma": 0.1,
+        "kernel": "rbf"
+      },
+      "cv_rmse_log": 4.152675396985482,
+      "n_kombinasi": 72
+    },
+    "Decision Tree": {
+      "best_params": {
+        "criterion": "squared_error",
+        "max_depth": 3,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2
+      },
+      "cv_rmse_log": 4.356468788999098,
+      "n_kombinasi": 160
+    }
+  },
+  "mae_baseline": 20517.045454545456
+}
